@@ -1,0 +1,647 @@
+
+/* ==============================
+   GANTT PAGE
+============================== */
+
+.gantt-page {
+  width: 100%;
+  color: #252525;
+  box-sizing: border-box;
+}
+
+.gantt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.gantt-header h1 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.gantt-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* BUTTONS */
+
+.gantt-add-btn,
+.gantt-save-btn {
+  background: #c79324;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==============================
+   STATS
+============================== */
+
+.gantt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.gantt-stat {
+  background: white;
+  border: 1px solid #eee;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.gantt-stat span {
+  font-size: 13px;
+  color: #777;
+}
+
+.gantt-stat h2 {
+  margin: 10px 0 0;
+  font-size: 27px;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.gantt-form-box {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.gantt-form-box h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.gantt-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gantt-form-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gantt-form-grid label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gantt-form-grid input,
+.gantt-form-grid select {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  background: white;
+}
+
+.gantt-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.gantt-cancel-btn {
+  padding: 12px 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ==============================
+   TOOLBAR
+============================== */
+
+.gantt-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.gantt-month-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.gantt-month-control strong {
+  min-width: 140px;
+  text-align: center;
+}
+
+.gantt-month-control button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.gantt-filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gantt-filter-tabs button {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #555;
+  padding: 9px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gantt-filter-tabs button.active {
+  background: #c79324;
+  color: #fff;
+  border-color: #c79324;
+}
+
+/* ==============================
+   LEGEND
+============================== */
+
+.gantt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 15px;
+  font-size: 12px;
+}
+
+.gantt-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gantt-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.legend-pending {
+  background: #e5a52d;
+}
+
+.legend-progress {
+  background: #3685d7;
+}
+
+.legend-completed {
+  background: #269b62;
+}
+
+/* ==============================
+   GANTT CHART
+============================== */
+
+.gantt-chart-box {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  padding: 0;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.gantt-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.gantt-grid {
+  display: grid;
+  grid-template-columns: 210px max-content;
+  min-width: 100%;
+}
+
+.gantt-left {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background: white;
+  border-right: 1px solid #ddd;
+}
+
+.gantt-left-heading {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: bold;
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.gantt-task-label {
+  height: 65px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.gantt-task-label strong {
+  font-size: 12px;
+}
+
+.gantt-task-label span,
+.gantt-task-label small {
+  color: #888;
+  font-size: 10px;
+}
+
+.gantt-right {
+  width: max-content;
+}
+
+.gantt-days {
+  display: grid;
+  height: 48px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.gantt-day {
+  min-width: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  border-right: 1px solid #e9e9e9;
+}
+
+.gantt-row {
+  height: 65px;
+  display: grid;
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+
+.gantt-cell {
+  border-right: 1px solid #eee;
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 17px;
+  height: 30px;
+  z-index: 2;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 7px;
+}
+
+.gantt-bar.pending {
+  background: #e5a52d;
+}
+
+.gantt-bar.in-progress {
+  background: #d9a52e;
+}
+
+.gantt-bar.completed {
+  background: #36966b;
+}
+
+.gantt-bar:hover {
+  filter: brightness(0.93);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.gantt-hint {
+  padding: 12px 15px;
+  margin: 0;
+  color: #888;
+  font-size: 11px;
+}
+
+.gantt-empty {
+  padding: 30px;
+  color: #888;
+  text-align: center;
+}
+
+/* ==============================
+   PRODUCTION DETAILS CARD
+============================== */
+
+.gantt-detail-box {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 24px;
+  margin-bottom: 22px;
+  padding: 26px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  color: #252525;
+}
+
+/* CARD HEADER */
+
+.gantt-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.gantt-detail-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #a77b22;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.gantt-detail-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #202020;
+}
+
+.gantt-detail-heading p {
+  margin: 7px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.gantt-close-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #555;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.gantt-close-btn:hover {
+  background: #f5f5f5;
+  color: #111;
+}
+
+/* DETAIL SECTIONS */
+
+.gantt-detail-section {
+  margin-top: 22px;
+}
+
+.gantt-detail-section h3,
+.gantt-issue-details h3 {
+  margin: 0 0 14px;
+  padding-left: 10px;
+  border-left: 3px solid #c79324;
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ARTICLE INFORMATION GRID */
+
+.gantt-article-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gantt-article-grid > div {
+  min-width: 0;
+  min-height: 68px;
+  padding: 13px 14px;
+  box-sizing: border-box;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gantt-article-grid span {
+  color: #858585;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.gantt-article-grid strong {
+  color: #292929;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* PRODUCTION STATUS */
+
+.gantt-detail-status {
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 11px !important;
+}
+
+.gantt-detail-status.progress {
+  color: #936a13 !important;
+  background: #fff4d9;
+}
+
+.gantt-detail-status.completed {
+  color: #237448 !important;
+  background: #e8f5ed;
+}
+
+/* ==============================
+   PRODUCTION ISSUE
+============================== */
+
+.gantt-issue-details {
+  margin-top: 22px;
+  padding: 17px;
+  background: #fffaf1;
+  border: 1px solid #f0dfbd;
+  border-radius: 8px;
+}
+
+.gantt-issue-details h3 {
+  border-left-color: #d18b25;
+}
+
+.gantt-issue-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gantt-issue-content p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gantt-issue-content span {
+  color: #8b795b;
+  font-size: 11px;
+}
+
+.gantt-issue-content strong {
+  color: #4c4030;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* DETAILS FOOTER */
+
+.gantt-detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.gantt-detail-footer span {
+  color: #999;
+  font-size: 11px;
+}
+
+.gantt-detail-footer button {
+  padding: 9px 20px;
+  border: 1px solid #c79324;
+  border-radius: 6px;
+  background: #c79324;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gantt-detail-footer button:hover {
+  background: #ae7e1d;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1000px) {
+  .gantt-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gantt-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .gantt-article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gantt-issue-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gantt-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gantt-header h1 {
+    font-size: 21px;
+  }
+
+  .gantt-stats {
+    gap: 10px;
+  }
+
+  .gantt-stat {
+    padding: 14px;
+  }
+
+  .gantt-stat h2 {
+    font-size: 22px;
+  }
+
+  .gantt-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gantt-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gantt-filter-tabs {
+    width: 100%;
+  }
+
+  .gantt-detail-box {
+    padding: 16px;
+  }
+
+  .gantt-detail-heading h2 {
+    font-size: 17px;
+  }
+
+  .gantt-article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gantt-detail-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

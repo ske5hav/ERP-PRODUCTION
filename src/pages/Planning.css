@@ -1,0 +1,762 @@
+
+/* ARYAN ERP - PRODUCTION PLANNING */
+
+.planning-page {
+  width: 100%;
+  color: #252525;
+  min-width: 0;
+}
+
+/* HEADER */
+
+.planning-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.planning-header h1 {
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+
+.planning-header p {
+  color: #777;
+  margin: 0;
+  font-size: 13px;
+}
+
+.create-plan-btn,
+.save-plan-btn {
+  background: #c79324;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.create-plan-btn:hover,
+.save-plan-btn:hover {
+  background: #ad7c16;
+}
+
+/* STATISTICS - 5 CARDS */
+
+.planning-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.planning-stat {
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  border: 1px solid #eee;
+  min-width: 0;
+}
+
+.planning-stat span {
+  color: #777;
+  font-size: 13px;
+}
+
+.planning-stat h2 {
+  font-size: 27px;
+  margin: 12px 0 0;
+}
+
+.pending-stat h2 {
+  color: #d89b20;
+}
+
+.active-stat h2 {
+  color: #2879c7;
+}
+
+.completed-stat h2 {
+  color: #21965c;
+}
+
+.issue-stat {
+  border-left: 4px solid #d97706;
+}
+
+/* FORM BOX */
+
+.planning-form-box,
+.planning-table-box {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  padding: 22px;
+  margin-bottom: 25px;
+  min-width: 0;
+}
+
+.planning-form-box h2,
+.planning-table-heading h2 {
+  font-size: 18px;
+  margin: 0 0 20px;
+}
+
+/* BASIC ORDER DETAILS */
+
+.planning-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.planning-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.planning-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.planning-field input,
+.planning-field select,
+.planning-field textarea,
+.status-select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  background: white;
+  color: #333;
+  font-size: 13px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.planning-field textarea {
+  resize: vertical;
+}
+
+.planning-field input:focus,
+.planning-field select:focus,
+.planning-field textarea:focus,
+.status-select:focus {
+  border-color: #c79324;
+}
+
+.planning-field input[readonly] {
+  background: #f7f7f7;
+  color: #666;
+  cursor: default;
+}
+
+/* DEPARTMENT-WISE PLANNING */
+
+.alldeparmet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 10px;
+}
+
+/* DEPARTMENT CARDS */
+
+.cuttig,
+.emb-print,
+.stiching,
+.finishig {
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 9px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.cuttig > label,
+.emb-print > label,
+.stiching > label,
+.finishig > label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #252525;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.cuttig > input,
+.stiching > input,
+.finishig > input,
+.emb-print > input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #f7f7f7;
+  color: #666;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.emb-print > select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: white;
+  color: #333;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.emb-print > select:focus {
+  border-color: #c79324;
+}
+
+.cuttig input:focus,
+.emb-print input:focus,
+.stiching input:focus,
+.finishig input:focus {
+  border-color: #c79324;
+}
+
+/* FORM ACTION BUTTONS */
+
+.planning-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.cancel-plan-btn {
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #444;
+}
+
+.cancel-plan-btn:hover {
+  background: #f5f5f5;
+}
+
+/* TABLE HEADINGS */
+
+.planning-table-heading {
+  margin-bottom: 20px;
+}
+
+.planning-table-heading h2 {
+  margin-bottom: 5px;
+}
+
+.planning-table-heading p {
+  color: #888;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* DEPARTMENT PRODUCTION ACCORDION */
+
+.department-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.department-accordion {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+  min-width: 0;
+}
+
+.department-accordion.accordion-open {
+  border-color: #c79324;
+}
+
+.department-accordion-header {
+  width: 100%;
+  border: none;
+  background: #ffffff;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.department-accordion-header:hover {
+  background: #fffaf0;
+}
+
+.department-accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.department-process-icon {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #fff4d8;
+  color: #a87916;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.department-accordion-title h3 {
+  margin: 0;
+  color: #252525;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.department-accordion-title p {
+  margin: 5px 0 0;
+  color: #858585;
+  font-size: 12px;
+}
+
+.department-plan-count {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 20px;
+  background: #f3f4f6;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.department-accordion-content {
+  padding: 0 20px 20px;
+  border-top: 1px solid #eeeeee;
+  min-width: 0;
+}
+
+.no-process {
+  padding: 18px 0;
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+/* PROCESS TABLE */
+
+.process-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.process-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+.process-table th {
+  background: #f7f8fa;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  padding: 13px 12px;
+  white-space: nowrap;
+}
+
+.process-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eeeeee;
+  color: #444;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.process-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.process-table tbody tr:hover {
+  background: #fffaf0;
+}
+
+.process-table td strong {
+  color: #252525;
+}
+
+/* STATUS BADGES */
+
+.plan-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.plan-status.pending {
+  background: #fff2d5;
+  color: #a36a00;
+}
+
+.plan-status.in-progress {
+  background: #e3f1ff;
+  color: #1767ad;
+}
+
+.plan-status.completed {
+  background: #ddf5e7;
+  color: #16804a;
+}
+
+.status-select {
+  padding: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ISSUE MANAGEMENT */
+
+.issue-edit-btn {
+  border: 1px solid #c79324;
+  background: #fffaf0;
+  color: #9b711b;
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.issue-edit-btn:hover {
+  background: #c79324;
+  color: #fff;
+}
+
+.issue-saved-text {
+  display: block;
+  color: #d97706;
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+/* ISSUE MODAL */
+
+.issue-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.issue-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.issue-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.issue-modal-header h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #252525;
+}
+
+.issue-modal-header p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.issue-close-btn {
+  border: none;
+  background: #f3f4f6;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+  color: #555;
+}
+
+.issue-original-dates {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #f7f8fa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 13px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.issue-original-dates span {
+  color: #777;
+}
+
+.issue-original-dates strong {
+  color: #252525;
+}
+
+.issue-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ISSUE PREVIEW */
+
+.issue-preview {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid #ead7a8;
+  background: #fffcf5;
+  border-radius: 9px;
+}
+
+.issue-preview h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #252525;
+}
+
+.issue-preview > p {
+  font-size: 12px;
+  color: #777;
+  margin: 7px 0 15px;
+}
+
+.issue-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.issue-preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 7px;
+}
+
+.issue-preview-item > strong {
+  font-size: 13px;
+  color: #333;
+}
+
+.issue-preview-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: right;
+  font-size: 12px;
+}
+
+.old-date {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.new-date {
+  color: #9b711b;
+  font-weight: 700;
+}
+
+.issue-confirm-btn {
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* CONSOLIDATED SCHEDULE */
+
+.consolidated-box {
+  margin-top: 25px;
+}
+
+.consolidated-table {
+  min-width: 950px;
+}
+
+.consolidated-issue {
+  color: #b7791f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.no-issue-text {
+  color: #999;
+  font-size: 12px;
+}
+
+/* RESPONSIVE - TABLET */
+
+@media (max-width: 1100px) {
+  .planning-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planning-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* RESPONSIVE - DEPARTMENTS */
+
+@media (max-width: 750px) {
+  .alldeparmet {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RESPONSIVE - MOBILE */
+
+@media (max-width: 600px) {
+  .planning-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planning-header h1 {
+    font-size: 21px;
+  }
+
+  .create-plan-btn {
+    width: 100%;
+  }
+
+  .planning-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .planning-stat {
+    padding: 15px;
+  }
+
+  .planning-stat h2 {
+    font-size: 22px;
+  }
+
+  .planning-stat span {
+    font-size: 12px;
+  }
+
+  .planning-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planning-form-box,
+  .planning-table-box {
+    padding: 15px;
+  }
+
+  .planning-form-actions {
+    flex-direction: column;
+  }
+
+  .planning-form-actions button {
+    width: 100%;
+  }
+
+  .department-accordion-header {
+    padding: 15px;
+  }
+
+  .department-accordion-content {
+    padding: 0 12px 12px;
+  }
+
+  .issue-modal {
+    padding: 17px;
+  }
+
+  .issue-modal-actions {
+    flex-direction: column;
+  }
+
+  .issue-modal-actions button {
+    width: 100%;
+  }
+
+  .issue-preview-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .issue-preview-item > div {
+    text-align: left;
+  }
+
+  .issue-original-dates {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .issue-preview {
+    padding: 13px;
+  }
+}

@@ -1,0 +1,371 @@
+
+/* MAIN PAGE */
+.departments-page {
+  width: 100%;
+  padding: 24px;
+  color: #252525;
+  background: #f8f9fb;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.departments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.departments-header h1 {
+  font-size: 27px;
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+.departments-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* SUMMARY */
+.department-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e9e9e9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.summary-card h3 {
+  font-size: 13px;
+  color: #777;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.summary-card h2 {
+  font-size: 26px;
+  color: #c79324;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* SEARCH */
+.department-search {
+  margin-bottom: 22px;
+}
+
+.department-search input {
+  width: 100%;
+  max-width: 350px;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.department-search input:focus {
+  border-color: #c79324;
+  box-shadow: 0 0 0 2px rgba(199, 147, 36, 0.12);
+}
+
+/* DEPARTMENT GRID */
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.department-card {
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 11px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: 0.2s ease;
+}
+
+.department-card:hover {
+  border-color: #d9b45f;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* CARD HEADER */
+.department-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.department-card-header h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 650;
+}
+
+.department-card-header span {
+  background: #fff6df;
+  color: #a87915;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* CARD STATS */
+.department-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 20px 0;
+}
+
+.department-stats span {
+  color: #777;
+  font-size: 12px;
+}
+
+.department-stats h2 {
+  margin: 7px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #252525;
+}
+
+/* PROGRESS */
+.department-progress {
+  margin-bottom: 18px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 13px;
+  color: #666;
+}
+
+.progress-heading strong {
+  color: #c79324;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 9px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #c79324;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* STATUS */
+.department-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.department-status span {
+  font-size: 11px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #f4f4f4;
+  color: #555;
+}
+
+/* BUTTON */
+.department-view-btn {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #c79324;
+  background: #fff;
+  color: #a87915;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.department-view-btn:hover {
+  background: #c79324;
+  color: #fff;
+}
+
+/* DETAILS SECTION */
+.department-details {
+  margin-top: 25px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.details-header h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.details-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.details-header button {
+  padding: 9px 18px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.details-header button:hover {
+  border-color: #c79324;
+  color: #a87915;
+}
+
+/* TABLE */
+.department-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.department-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.department-table th {
+  background: #faf7ef;
+  color: #765a1c;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  padding: 13px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.department-table td {
+  padding: 13px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+}
+
+.department-table tbody tr:hover {
+  background: #fffdf8;
+}
+
+.department-table select {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.department-table select:focus {
+  border-color: #c79324;
+}
+
+/* STATUS BADGE */
+.status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #fff4d8;
+  color: #946b13;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* EMPTY STATE */
+.department-empty {
+  padding: 25px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .department-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .department-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .departments-page {
+    padding: 15px;
+  }
+
+  .departments-header h1 {
+    font-size: 22px;
+  }
+
+  .department-summary {
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 14px;
+  }
+
+  .summary-card h2 {
+    font-size: 21px;
+  }
+
+  .department-card {
+    padding: 15px;
+  }
+
+  .department-details {
+    padding: 14px;
+  }
+
+  .details-header {
+    align-items: flex-start;
+  }
+}

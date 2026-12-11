@@ -1,0 +1,293 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.erp-layout {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background: #f5f6f8;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  height: 100vh;
+  background: #202020;
+  color: white;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1001;
+  overflow-y: auto;
+}
+
+.brand {
+  padding: 5px 8px 25px;
+  border-bottom: 1px solid #444;
+  flex-shrink: 0;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+.brand h2 span {
+  color: #c79324;
+}
+
+.brand p {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+/* MENU */
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ccc;
+  text-decoration: none;
+  padding: 13px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-menu a span {
+  font-size: 18px;
+}
+
+.sidebar-menu a:hover {
+  background: #353535;
+  color: white;
+}
+
+.sidebar-menu a.active {
+  background: #c79324;
+  color: white;
+}
+
+/* FOOTER */
+
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid #444;
+  padding-top: 15px;
+  color: #aaa;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  height: 100vh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* TOPBAR */
+
+.topbar {
+  height: 75px;
+  min-height: 75px;
+  background: white;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 50;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.topbar h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #222;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-user strong {
+  display: block;
+  font-size: 13px;
+}
+
+.topbar-user small {
+  color: #888;
+  font-size: 11px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #c79324;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+  flex: 1;
+  min-height: 0;
+  padding: 25px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* SCROLLBAR */
+
+.page-content::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+  background: #c5c5c5;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+/* OVERLAY */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .sidebar {
+    left: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  .sidebar.show-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+
+  .topbar-left {
+    gap: 12px;
+  }
+
+  .topbar h3 {
+    font-size: 15px;
+  }
+
+  .menu-toggle {
+    display: block;
+    border: none;
+    background: #f5efd9;
+    color: #222;
+    font-size: 25px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .page-content {
+    padding: 15px;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-user {
+    gap: 6px;
+  }
+
+  .topbar-user strong {
+    font-size: 11px;
+  }
+
+  .topbar-user small {
+    font-size: 10px;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+}

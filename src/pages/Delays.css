@@ -1,0 +1,406 @@
+
+.delays-page {
+  width: 100%;
+  color: #252525;
+}
+
+.delays-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.delays-header h1 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.delays-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.add-issue-btn,
+.issue-save-btn {
+  background: #c79324;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* STATS */
+
+.issue-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.issue-stat {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.issue-stat span {
+  color: #777;
+  font-size: 13px;
+}
+
+.issue-stat h2 {
+  font-size: 27px;
+  margin: 12px 0 0;
+}
+
+.open-stat h2 {
+  color: #d44b42;
+}
+
+.progress-stat h2 {
+  color: #2879c7;
+}
+
+.resolved-stat h2 {
+  color: #21965c;
+}
+
+/* DELAY WARNING */
+
+.delay-warning {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff6e5;
+  border: 1px solid #f0dfb8;
+  border-left: 4px solid #d89b20;
+  border-radius: 7px;
+  padding: 17px 20px;
+  margin-bottom: 22px;
+}
+
+.delay-warning strong {
+  font-size: 14px;
+}
+
+.delay-warning p {
+  color: #876c36;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.delay-warning h2 {
+  color: #bd8314;
+  font-size: 25px;
+  margin: 0;
+}
+
+/* FORM */
+
+.issue-form-box,
+.issue-table-box,
+.issue-detail-box {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.issue-form-box h2,
+.issue-table-heading h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.issue-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.issue-form-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.issue-form-grid label,
+.issue-detail-box label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.issue-form-grid input,
+.issue-form-grid select,
+.issue-form-grid textarea,
+.issue-filters input,
+.issue-filters select,
+.issue-detail-box select {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: white;
+  outline: none;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.issue-form-grid input:focus,
+.issue-form-grid select:focus,
+.issue-form-grid textarea:focus {
+  border-color: #c79324;
+}
+
+.issue-description {
+  grid-column: span 3;
+}
+
+.issue-form-grid textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.issue-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.issue-cancel-btn {
+  padding: 12px 18px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* FILTERS */
+
+.issue-filters {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.issue-filters input {
+  flex: 1;
+  max-width: 420px;
+}
+
+/* TABLE */
+
+.issue-table-heading h2 {
+  margin-bottom: 5px;
+}
+
+.issue-table-heading p {
+  color: #888;
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+
+.issue-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.issue-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.issue-table th {
+  background: #f7f7f7;
+  color: #555;
+  font-size: 12px;
+  padding: 14px 12px;
+  white-space: nowrap;
+}
+
+.issue-table td {
+  padding: 14px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.issue-table tbody tr:hover {
+  background: #fffaf0;
+}
+
+/* PRIORITY */
+
+.issue-priority,
+.issue-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.issue-priority.low {
+  background: #e6f4eb;
+  color: #21804a;
+}
+
+.issue-priority.medium {
+  background: #fff2d5;
+  color: #a36a00;
+}
+
+.issue-priority.high {
+  background: #ffe8dd;
+  color: #c65b27;
+}
+
+.issue-priority.critical {
+  background: #ffe0e0;
+  color: #c62828;
+}
+
+/* STATUS */
+
+.issue-status.open {
+  background: #ffe5e5;
+  color: #c62828;
+}
+
+.issue-status.in-progress {
+  background: #e3f1ff;
+  color: #1767ad;
+}
+
+.issue-status.resolved {
+  background: #ddf5e7;
+  color: #16804a;
+}
+
+/* BUTTON */
+
+.view-issue-btn {
+  background: #fff7e6;
+  color: #9b711c;
+  border: 1px solid #e7d3a7;
+  border-radius: 5px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.issue-empty {
+  text-align: center;
+  color: #888;
+  padding: 30px !important;
+}
+
+/* DETAILS */
+
+.issue-detail-box {
+  max-width: 500px;
+}
+
+.issue-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.issue-detail-heading h2 {
+  font-size: 18px;
+}
+
+.issue-detail-heading button {
+  border: none;
+  background: #f1f1f1;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.issue-detail-box p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.issue-detail-box label {
+  display: block;
+  margin-top: 18px;
+}
+
+.issue-detail-box select {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .issue-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .issue-form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .issue-description {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .delays-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .delays-header h1 {
+    font-size: 21px;
+  }
+
+  .issue-stats {
+    gap: 10px;
+  }
+
+  .issue-stat {
+    padding: 14px;
+  }
+
+  .issue-stat h2 {
+    font-size: 22px;
+  }
+
+  .issue-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .issue-description {
+    grid-column: span 1;
+  }
+
+  .issue-filters {
+    flex-direction: column;
+  }
+
+  .issue-filters input {
+    max-width: none;
+  }
+
+  .issue-form-box,
+  .issue-table-box {
+    padding: 15px;
+  }
+}
